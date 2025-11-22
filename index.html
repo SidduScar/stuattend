@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Page</title>
+</head>
+<body>
+  <h1>Attendance Sheet</h1>
+  <p>Please mark your attendance below:</p>
+
+  <!-- Attendance Form -->
+  <form id="attendanceForm">
+    <div>
+      <label for="student1">Student 1:</label>
+      <select id="student1" name="student1">
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+      </select>
+    </div>
+    <div>
+      <label for="student2">Student 2:</label>
+      <select id="student2" name="student2">
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+      </select>
+    </div>
+    <div>
+      <label for="student3">Student 3:</label>
+      <select id="student3" name="student3">
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+      </select>
+    </div>
+    <div>
+      <label for="student4">Student 4:</label>
+      <select id="student4" name="student4">
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+      </select>
+    </div>
+
+    <button type="submit">Submit Attendance</button>
+  </form>
+
+  <script>
+    // JavaScript to handle the form submission
+    document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent the page from refreshing
+
+      let attendance = [];
+      let students = ['student1', 'student2', 'student3', 'student4'];
+
+      students.forEach(student => {
+        let status = document.getElementById(student).value;
+        attendance.push(`${student}: ${status}`);
+      });
+
+      // Display the attendance in an alert
+      alert('Attendance submitted:\n' + attendance.join('\n'));
+    });
+  </script>
+</body>
+</html>
